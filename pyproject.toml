@@ -1,0 +1,32 @@
+[project]
+name = "carox"
+version = "0.1.dev2"
+description = "Caro game build with python"
+readme = "README.md"
+authors = [
+    { name = "Le Ngoc Tu", email = "tuleaibk@gmail.com" }
+]
+requires-python = ">=3.12, <3.14"
+license = { text = "MIT" }
+dependencies = [
+    "pygame>=2.6.1",
+    "typer>=0.27.1",
+]
+
+
+[project.urls]
+Homepage = "https://github.com/TuLe142857/carox"
+Documentation = "https://github.com/TuLe142857/carox"
+Repository = "https://github.com/TuLe142857/carox"
+
+[project.scripts]
+carox = "carox:run"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.16.4",
+]
