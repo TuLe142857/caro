@@ -10,6 +10,7 @@ requires-python = ">=3.12, <3.14"
 license = { text = "MIT" }
 dependencies = [
     "pygame>=2.6.1",
+    "textual>=8.2.8",
     "typer>=0.27.1",
 ]
 
@@ -20,7 +21,7 @@ Documentation = "https://github.com/TuLe142857/carox"
 Repository = "https://github.com/TuLe142857/carox"
 
 [project.scripts]
-carox = "carox:run"
+carox = "carox.cli:cli"
 
 [build-system]
 requires = ["uv_build>=0.12.1,<0.13.0"]
