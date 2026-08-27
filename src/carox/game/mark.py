@@ -3,4 +3,4 @@ import enum
 
 class Mark(enum.StrEnum):
     X = "X"
-    O = "O"
+    O = "O"  # noqa: E741

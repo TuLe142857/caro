@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Iterator
+from collections.abc import Iterator
 
 from .exception import InvalidMoveError
 from .mark import Mark
@@ -29,7 +29,7 @@ class Board:
         """
         return self._cells[position.row][position.col]
 
-    def place(self, position: Position, mark: Mark):
+    def place(self, position: Position, mark: Mark) -> None:
         """
         Raises:
             IndexError:

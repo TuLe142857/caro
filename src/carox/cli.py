@@ -22,10 +22,8 @@ def start(
 
 @cli.callback(invoke_without_command=True)
 def version_check(
-    show_version: Annotated[
-        bool, typer.Option("--version", help="Show version")
-    ] = False,
-):
+    show_version: Annotated[bool, typer.Option("--version", help="Show version")] = False,
+) -> None:
     if show_version:
         try:
             version = importlib.metadata.version("carox")

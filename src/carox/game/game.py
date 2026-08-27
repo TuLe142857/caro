@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
-from typing import Self
+from typing import Any, Self
 
 from .board import Board
 from .exception import GameError, GameFinishedError, InvalidMoveError
@@ -58,7 +58,7 @@ class Game:
         self._result = self._rule_engine.check_win(self._board, position)
         return self._result
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "rule_set": asdict(self._rule_engine.rule_set),
             "first_turn": self._first_turn.value,
@@ -67,7 +67,7 @@ class Game:
         }
 
     @classmethod
-    def from_dict(cls, data: dict) -> Self:
+    def from_dict(cls, data: dict[str, Any]) -> Self:
         """
         Raises:
             GameFinishedError:

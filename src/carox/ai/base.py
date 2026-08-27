@@ -1,12 +1,14 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from carox.game import Board, RuleEngine, Position, Mark
+
+from carox.game import Board, Mark, Position, RuleEngine
 
 
 @dataclass(frozen=True, kw_only=True)
 class Evaluation:
     x: float
     o: float
+
 
 class CaroAI(ABC):
     def __init__(self, rule_engine: RuleEngine):
