@@ -24,18 +24,27 @@ class Board:
 
     def get_cell(self, position: Position) -> Mark | None:
         """
+
+        Args:
+            position: Position to get mark. Not support negative value.
+
         Raises:
-            IndexError - Position outside board
+            IndexError: Position outside board
         """
+        if not ((0 <= position.row < self._size) and (0 <= position.col < self._size)):
+            raise IndexError("Position outside board")
         return self._cells[position.row][position.col]
 
     def place(self, position: Position, mark: Mark) -> None:
         """
+
+        Args:
+            position: Position to place mark. Not support negative value.
+            mark:
+
         Raises:
-            IndexError:
-                Position outside of board
-            InvalidMoveError:
-                Cell is not empty
+            IndexError: Position outside of board
+            InvalidMoveError: Cell is not empty
         """
         if self.get_cell(position) is not None:
             raise InvalidMoveError("Cell is not empty.")
